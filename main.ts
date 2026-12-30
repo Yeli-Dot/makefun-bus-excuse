@@ -9,6 +9,12 @@ if (sentence.length < 1 || sentence.length > 280) {
   throw new Error(`Entry must be 1-280 characters, got ${sentence.length}`);
 }
 
+// The brief asks for exactly one sentence: reject any sentence-ending
+// punctuation before the final character so a second sentence can't slip in.
+if (/[.!?]\s/.test(sentence.slice(0, -1)) || !/[.!?]$/.test(sentence)) {
+  throw new Error("Entry must be exactly one sentence ending in punctuation");
+}
+
 const here = dirname(fileURLToPath(import.meta.url));
 const candidates = ["/output", join(here, "output")];
 
